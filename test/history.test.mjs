@@ -23,7 +23,7 @@ const events = new Map([
 function chain({ missing = false } = {}) {
   return async (endpoint, init) => {
     const { id, method, params } = JSON.parse(init.body);
-    assert.equal(endpoint, 'https://ethereum-rpc.publicnode.com');
+    assert.equal(endpoint, 'https://eth.drpc.org/');
     let result;
     if (method === 'eth_blockNumber') result = '0x70';
     else if (method === 'eth_call') {

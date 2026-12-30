@@ -92,7 +92,7 @@ export async function handle(request, transport = fetch) {
         scope:
           'Experimental resolution of public identifiers. No credentials, keys or tokens should be submitted.',
         privacy:
-          'The resolver code has no persistent storage. Cloudflare handles HTTPS. Only ethr lookups send public registry queries to PublicNode.',
+          'The resolver code has no persistent storage. Cloudflare handles HTTPS. Only ethr lookups send public registry queries to dRPC or, if the initial read is unavailable, PublicNode.',
       },
       'application/json',
       200,

@@ -42,7 +42,7 @@ const attr = (name, value, expiry) => [
 async function resolve(changes, query, edit = () => {}) {
   const calls = {};
   const res = await handle(new Request(path + did + query), async (url, init) => {
-    assert.equal(url, 'https://ethereum-rpc.publicnode.com');
+    assert.equal(url, 'https://eth.drpc.org/');
     assert.equal(init.redirect, 'manual');
     const rpc = JSON.parse(init.body);
     const { method, params } = rpc;
@@ -238,3 +238,26 @@ for (const [code, message, expectedCalls] of [
     assert.equal(n, expectedCalls);
     assert.equal(r.status, 500);
   });
+test('all event reads stay on the origin that answered the initial lookup', async () => {
+  const seen = [];
+  const r = await handle(new Request(path + did), async (url, init) => {
+    const rpc = JSON.parse(init.body);
+    seen.push([url, rpc.method]);
+    if (seen.length === 1 || rpc.method !== 'eth_call') return new Response(null, { status: 503 });
+    return Response.json({ id: rpc.id, jsonrpc: '2.0', result: hash(42) });
+  });
+  assert.equal(r.status, 500);
+  assert.deepEqual(seen[0], ['https://eth.drpc.org/', 'eth_call']);
+  assert.deepEqual(seen[1], ['https://ethereum-rpc.publicnode.com', 'eth_call']);
+  assert.ok(seen.length >= 4);
+  assert.ok(seen.slice(1).every(([url]) => url === 'https://ethereum-rpc.publicnode.com'));
+});
+test('a gateway with a retry-after instruction is left alone', async () => {
+  let count = 0;
+  const r = await handle(new Request(path + did), async () => {
+    count++;
+    return new Response(null, { status: 503, headers: { 'retry-after': '15' } });
+  });
+  assert.equal(r.status, 500);
+  assert.equal(count, 1);
+});

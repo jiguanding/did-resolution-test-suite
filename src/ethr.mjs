@@ -13,7 +13,8 @@ import {
 } from 'ethers';
 import { base64urlnopad } from '@scure/base';
 
-const node = 'https://ethereum-rpc.publicnode.com';
+const primary = 'https://eth.drpc.org/';
+const secondary = 'https://ethereum-rpc.publicnode.com';
 const registry = '0xdca7ef03e98e0dc2b855be647c39abe984fcf21b';
 const abi = new Interface([
   'function changed(address) view returns (uint256)',
@@ -36,10 +37,14 @@ function number(value) {
 function reader(transport) {
   const deadline = Date.now() + 10500;
   let count = 0;
+  let node = primary;
   return async (method, params) => {
     // One retry for a failed transport or a transient gateway response.
     // Reject rate limits, malformed records and permanent RPC errors without retry.
     for (let attempt = 0; attempt < 2; attempt++) {
+      // Only switch on retry of the opening changed() call. Once a
+      // response has been read, every remaining read stays on that origin.
+      if (attempt && count === 1) node = secondary;
       const id = ++count;
       const left = deadline - Date.now();
       check(id <= 30 && left > 0);
