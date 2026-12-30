@@ -1,0 +1,48 @@
+{
+  "scope": "Local run of the upstream suite on the public endpoint, Oovix Inc. column only. These are submitter results.",
+  "suite": "9e4cc7872106644afbf2fd752d74b2ce8ff1485a",
+  "implementation": "1c58115a291b93aadeb38d88722337107bbabdba",
+  "bundleSHA256": "19274a08ee9288ea5c11196a2851e45996a5bb161c45a1b887c1b3258e48b00b",
+  "node": "22.24.0",
+  "stats": {
+    "suites": 6,
+    "tests": 26,
+    "passes": 25,
+    "pending": 1,
+    "failures": 0,
+    "start": "2026-12-30T11:26:14.145Z",
+    "end": "2026-12-30T11:26:17.719Z",
+    "duration": 3574
+  },
+  "passed": [
+    "4. DID Resolution Oovix Inc. All conforming DID resolvers MUST implement the DID resolution function for at least one DID method and MUST be able to return a DID document.",
+    "4. DID Resolution Oovix Inc. This structure is REQUIRED, and in the case of an error in the resolution process, this MUST NOT be empty.",
+    "4. DID Resolution Oovix Inc. If the resolution is successful, this MUST be a DID document that is capable of being represented in one of the conformant representations of the Decentralized Identifiers (DIDs) v1.0 specification.",
+    "4. DID Resolution Oovix Inc. The value of id in the resolved DID document MUST be string equal to the DID that was resolved.",
+    "4. DID Resolution Oovix Inc. If the resolution is successful, this MUST be a metadata structure.",
+    "4. DID Resolution Oovix Inc. Determine whether the input DID resolution options are valid. If not, the DID resolver MUST return the following result:",
+    "4. DID Resolution Oovix Inc. Validate that the input DID conforms to the did rule of the DID Syntax. If not, the DID resolver MUST return the following result: (input: \"not-a-did\")",
+    "4. DID Resolution Oovix Inc. If the resolution is unsuccessful, this structure MUST contain an error property describing the error. (input: \"not-a-did\")",
+    "4. DID Resolution Oovix Inc. If the resolution is unsuccessful, this output MUST be an empty metadata structure. (input: \"not-a-did\")",
+    "4. DID Resolution Oovix Inc. Validate that the input DID conforms to the did rule of the DID Syntax. If not, the DID resolver MUST return the following result: (input: \"did:example\")",
+    "4. DID Resolution Oovix Inc. If the resolution is unsuccessful, this structure MUST contain an error property describing the error. (input: \"did:example\")",
+    "4. DID Resolution Oovix Inc. If the resolution is unsuccessful, this output MUST be an empty metadata structure. (input: \"did:example\")",
+    "4. DID Resolution Oovix Inc. Determine whether the DID method of the input DID is supported by the DID resolver that implements this algorithm. If not, the DID resolver MUST return the following result:",
+    "9.1 HTTP(S) Binding Oovix Inc. All HTTPS bindings MUST use TLS.",
+    "9.1 HTTP(S) Binding Oovix Inc. All conforming network-based DID resolvers MUST implement the GET version of the HTTPS binding and MAY implement the POST version.",
+    "9.1 HTTP(S) Binding Oovix Inc. The HTTP body MUST contain a DID resolution result (see 7. DID Resolution Result) that is the result of the DID resolution function.",
+    "9.1 HTTP(S) Binding Oovix Inc. If the function is successful, the HTTP response status code MUST be 200.",
+    "9.1 HTTP(S) Binding Oovix Inc. HTTP response MUST contain a Content-Type header whose value MUST equal contentType in didResolutionMetadata",
+    "9.1 HTTP(S) Binding Oovix Inc. The HTTP response body MUST contain the didDocument that is the result of the DID resolution function, in the representation corresponding to the Content-Type HTTP response header.",
+    "9.1 HTTP(S) Binding Oovix Inc. The input DID MUST be URL-encoded (as specified in RFC3986 Section 2.1).",
+    "9.1 HTTP(S) Binding Oovix Inc. If the DID resolution function returns an error metadata property in the didResolutionMetadata, then the HTTP response status code MUST correspond to the type property of the error object, according to the following table: (INVALID_DID → 400, input: \"not-a-did\")",
+    "9.1 HTTP(S) Binding Oovix Inc. If the DID resolution function returns an error metadata property in the didResolutionMetadata, then the HTTP response status code MUST correspond to the type property of the error object, according to the following table: (INVALID_DID → 400, input: \"did:example\")",
+    "9.1 HTTP(S) Binding Oovix Inc. If the DID resolution function returns an error metadata property in the didResolutionMetadata, then the HTTP response status code MUST correspond to the type property of the error object, according to the following table: (METHOD_NOT_SUPPORTED → 501)",
+    "Additional checks (no normative statement) Oovix Inc. Implementation has at least one valid DID to test",
+    "Additional checks (no normative statement) Oovix Inc. Every supported DID method has test DIDs defined"
+  ],
+  "pending": [
+    "4. DID Resolution Oovix Inc. This input is REQUIRED, but the structure MAY be empty."
+  ],
+  "failed": []
+}
