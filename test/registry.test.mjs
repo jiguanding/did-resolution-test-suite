@@ -223,3 +223,18 @@ test('a transient failure requires a fresh registry result', async () => {
   assert.equal(calls, 2);
   assert.equal((await r.json()).didDocument.id, did);
 });
+for (const [code, message, expectedCalls] of [
+  [-32000, 'execution timeout', 2],
+  [-32603, 'upstream context deadline exceeded', 2],
+  [-32005, 'limit reached', 1],
+  [-32602, 'invalid parameters', 1],
+])
+  test('handle RPC ' + message, async () => {
+    let n = 0;
+    const r = await handle(new Request(path + did), async (u, init) => {
+      n++;
+      return Response.json({ id: JSON.parse(init.body).id, jsonrpc: '2.0', error: { code, message } });
+    });
+    assert.equal(n, expectedCalls);
+    assert.equal(r.status, 500);
+  });

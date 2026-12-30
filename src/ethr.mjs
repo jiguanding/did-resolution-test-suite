@@ -38,7 +38,7 @@ function reader(transport) {
   let count = 0;
   return async (method, params) => {
     // One retry for a failed transport or a transient gateway response.
-    // Reject rate limits, malformed records and RPC errors without retry.
+    // Reject rate limits, malformed records and permanent RPC errors without retry.
     for (let attempt = 0; attempt < 2; attempt++) {
       const id = ++count;
       const left = deadline - Date.now();
@@ -49,7 +49,7 @@ function reader(transport) {
           method: 'POST',
           redirect: 'manual',
           headers: { 'content-type': 'application/json' },
-          signal: AbortSignal.timeout(Math.min(4200, left)),
+          signal: AbortSignal.timeout(Math.min(attempt ? 4400 : 2500, left)),
           body: JSON.stringify({ jsonrpc: '2.0', id, method, params }),
         });
       } catch (err) {
@@ -66,7 +66,17 @@ function reader(transport) {
       }
       check(response.ok);
       const v = await response.json();
-      check(v?.jsonrpc === '2.0' && v.id === id && !v.error && v.result != null);
+      check(v?.jsonrpc === '2.0' && v.id === id);
+      if (
+        !attempt &&
+        v.error &&
+        v.result == null &&
+        [-32000, -32603, -32002].includes(v.error.code) &&
+        /timed? ?out|deadline exceeded|temporarily unavailable/i.test(v.error.message) &&
+        !response.headers.has('retry-after')
+      )
+        continue;
+      check(!v.error && v.result != null);
       return v.result;
     }
     throw Error('No registry response');
