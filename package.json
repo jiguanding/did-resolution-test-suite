@@ -1,0 +1,21 @@
+{
+  "name": "oovix-did-resolution",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Oovix Inc. DID Resolution HTTP implementation for interoperability testing",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "esbuild src/worker.mjs --bundle --platform=browser --target=es2022 --format=esm --minify --legal-comments=eof --outfile=site/_worker.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.2",
+    "@scure/base": "2.5.1",
+    "ethers": "6.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "ethr-did-resolver": "14.1.4"
+  }
+}
